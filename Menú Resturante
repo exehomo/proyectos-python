@@ -1,0 +1,27 @@
+def clasificar_ingreso(minutos):
+    if minutos > 5:
+        return "Tarde"
+    else:
+        return "Bajo"
+
+def main():
+    ingresos = [
+        ["Ana", -2],
+        ["Luis", 0],
+        ["Maria", 5],
+        ["Carlos", 6],
+        ["Diana", 12]
+    ]
+
+    total_tardios = 0
+
+    for nombre, minutos in ingresos:
+        estado = clasificar_ingreso(minutos)
+        if estado == "Tarde":
+            total_tardios += 1
+        print(f"{nombre}: {estado}")
+
+    print(f"Total de ingresos tardíos: {total_tardios}")
+
+if __name__ == "__main__":
+    main()
